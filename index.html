@@ -247,22 +247,28 @@
       if (big) big.activate(false);
       if (small) small.activate(true);
     }
-    try { history.replaceState(null, '', name === 'model' ? '#model' : ''); } catch (e) { /* in-app browser */ }
+    try { history.replaceState(null, '', name === 'model' ? '#model' : location.pathname + location.search); } catch (e) { /* in-app browser */ }
   }
 
-  document.querySelectorAll('.tabs button').forEach(b => {
-    b.addEventListener('click', () => show(b.dataset.tab));
-    b.addEventListener('touchend', e => { e.preventDefault(); show(b.dataset.tab); }, {passive: false});
-  });
-  window.__showTab = show;
+  window.__showTab = show;   // použitelné i před bootem (testy, deep link)
 
-  small = safeViewer(document.getElementById('duck3d'), document.getElementById('vfb'));
-  if (small) small.activate(true);
-  if (location.hash === '#model') show('model');
+  // Skript je vložený v hlavičce, tedy DŘÍV než záložky a panely v DOM —
+  // bez tohohle čekání se posluchači navěsí na prázdný seznam a klikání nic nedělá.
+  function boot() {
+    document.querySelectorAll('.tabs button').forEach(b => {
+      b.addEventListener('click', () => show(b.dataset.tab));
+      b.addEventListener('touchend', e => { e.preventDefault(); show(b.dataset.tab); }, {passive: false});
+    });
+    small = safeViewer(document.getElementById('duck3d'), document.getElementById('vfb'));
+    if (small) small.activate(true);
+    if (location.hash === '#model') show('model');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:21</b></div>
+    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:23</b></div>
   </div>
 </header>
 

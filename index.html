@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>window.__REV = "1. 12. 2026 18:21";window.__TOTALS = {"t": "34:59", "done": "0:00", "left": "34:59", "g": 1038, "g_done": 0, "pct": 0};</script>
+<script>window.__REV = "1. 12. 2026 23:07";window.__TOTALS = {"t": "34:59", "done": "0:00", "left": "34:59", "g": 1038, "g_done": 0, "pct": 0};</script>
 <title>Open Duck Mini — progres tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#0F1115;color:#E6EDF3;font-family:"DejaVu Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-        width:1080px;padding:34px 34px 26px}
+        width:100%;max-width:1440px;margin:0 auto;padding:34px 34px 26px}
   header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:20px}
   h1{font-size:40px;letter-spacing:-.5px;font-weight:700}
   h1 span{color:#2A47A8;filter:brightness(1.9)}
@@ -15,7 +16,7 @@
   .rightcol .stamp{text-align:right}
   .stamp{text-align:right;color:#8B949E;font-size:15px;line-height:1.5}
   .stamp b{color:#E6EDF3}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
   .stat{background:#171A21;border:1px solid #232832;border-radius:14px;padding:16px 18px}
   .stat b{display:block;font-size:30px;letter-spacing:-.5px}
   .stat b i{font-style:normal;color:#8B949E;font-size:19px;font-weight:500}
@@ -23,7 +24,7 @@
   .bar{height:14px;background:#1B1F27;border-radius:8px;overflow:hidden;margin-bottom:6px}
   .bar i{display:block;height:100%;width:0.0%;background:linear-gradient(90deg,#2A47A8,#4C7DE0);border-radius:8px}
   .barrow{color:#8B949E;font-size:14px;margin-bottom:20px;display:flex;justify-content:space-between}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px}
   .card{display:flex;background:#171A21;border:1px solid #232832;border-radius:12px;overflow:hidden;min-height:104px}
   .card.is-done{opacity:.55}
   .card.is-print{border-color:#E3B341}
@@ -43,6 +44,15 @@
   footer{margin-top:18px;color:#8B949E;font-size:14px;display:flex;justify-content:space-between;
           gap:10px 24px;flex-wrap:wrap;border-top:1px solid #232832;padding-top:12px}
   footer .legend{color:#6E767F;max-width:470px;text-align:right;margin-left:auto}
+  @media (max-width:900px){
+    body{padding:18px 14px 22px}
+    header{flex-wrap:wrap;gap:14px}
+    h1{font-size:30px}
+    .sub{font-size:15px}
+    .grid{grid-template-columns:1fr}
+    .bigviewer{height:420px !important}
+    .stat b{font-size:26px}
+  }
 </style></head><body>
 <header>
   <div>
@@ -441,7 +451,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 18:21</b></div>
+    <div class="stamp">aktualizováno<br><b>1. 12. 2026 23:07</b></div>
   </div>
 </header>
 

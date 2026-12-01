@@ -105,7 +105,7 @@
         .then(meta => fetch('model.bin').then(r => r.arrayBuffer()).then(buf => ({meta, buf})))
     : Promise.reject(new Error('three.js se nenačetl'));
 
-  function makeViewer(canvas, fallbackEl) {
+  function makeViewer(canvas, fallbackEl, opts) {
     const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true,
                                              preserveDrawingBuffer: true});
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -118,7 +118,7 @@
     const rim = new THREE.DirectionalLight(0x7fa6ff, 0.85); rim.position.set(-420, 200, -380); scene.add(rim);
     const group = new THREE.Group(); scene.add(group);
 
-    const S = {ready: false, active: false, spin: 0.32, vel: 0.32};
+    const S = {ready: false, active: false, spin: 0.32, vel: 0.32, fill: (opts && opts.fill) || 0.82};
 
     function place() {                       // kamera: opsaný válec, model se točí
       const r = canvas.getBoundingClientRect();
@@ -138,8 +138,8 @@
         camera.updateMatrixWorld(true);
         let m = 0;
         corners.forEach(p => { const q = p.clone().project(camera); m = Math.max(m, Math.abs(q.x), Math.abs(q.y)); });
-        if (Math.abs(m - 0.82) < 0.008) break;
-        rad *= m / 0.82;
+        if (Math.abs(m - S.fill) < 0.008) break;
+        rad *= m / S.fill;
       }
       camera.near = Math.max(1, rad / 100); camera.far = rad * 40;
       camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
@@ -224,7 +224,7 @@
     // na záložce Model nemá malý náhled v hlavičce co dělat
     document.body.classList.toggle('model-tab', name === 'model');
     if (name === 'model') {
-      if (!big) big = makeViewer(document.getElementById('duck3dBig'), document.getElementById('vfbBig'));
+      if (!big) big = makeViewer(document.getElementById('duck3dBig'), document.getElementById('vfbBig'), {fill: 1.14});
       big.activate(true);
       if (small) small.activate(false);
     } else {
@@ -240,7 +240,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:04</b></div>
+    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:06</b></div>
   </div>
 </header>
 

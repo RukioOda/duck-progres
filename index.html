@@ -105,7 +105,8 @@
     : Promise.reject(new Error('three.js se nenačetl'));
 
   function makeViewer(canvas, fallbackEl) {
-    const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+    const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true,
+                                             preserveDrawingBuffer: true});
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 
     const scene = new THREE.Scene();
@@ -231,7 +232,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 15:59</b></div>
+    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:01</b></div>
   </div>
 </header>
 

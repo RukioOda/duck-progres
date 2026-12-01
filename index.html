@@ -191,12 +191,17 @@
       if (fallbackEl) { canvas.style.display = 'none'; fallbackEl.style.display = 'block'; }
     });
 
-    let last = performance.now();
+    let last = performance.now(), frame = 0;
     (function loop(t) {
       const dt = Math.min((t - last) / 1000, 0.05); last = t;
-      if (S.ready && S.active) {
-        group.rotation.y += S.vel * dt;
-        S.vel += (S.spin - S.vel) * 0.9 * dt;
+      frame++;
+      // neaktivní náhled se nerenderuje každý snímek, ale občas — jinak canvasy
+      // v pozadí zůstanou prázdné, jakmile je kompozitor vyčistí
+      if (S.ready && (S.active || frame % 8 === 0)) {
+        if (S.active) {
+          group.rotation.y += S.vel * dt;
+          S.vel += (S.spin - S.vel) * 0.9 * dt;
+        }
         renderer.render(scene, camera);
       }
       requestAnimationFrame(loop);
@@ -232,7 +237,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:01</b></div>
+    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:02</b></div>
   </div>
 </header>
 

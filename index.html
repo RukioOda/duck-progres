@@ -77,6 +77,20 @@
   .bigviewer .vlegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px}
   .bigviewer .caption{position:absolute;left:16px;top:14px;font-size:13px;color:#8B949E}
   .bigviewer .fallback{width:100%;height:100%;object-fit:contain;display:none}
+  .partinfo{position:absolute;left:16px;bottom:44px;max-width:340px;background:rgba(13,16,20,.92);
+            border:1px solid #2b3442;border-radius:12px;padding:12px 14px;font-size:14px;color:#E6EDF3;
+            box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .partinfo[hidden]{display:none}
+  .partinfo .pi-x{position:absolute;right:8px;top:6px;background:none;border:0;color:#7D8590;
+                  font-size:18px;line-height:1;cursor:pointer;padding:2px 6px}
+  .partinfo .pi-x:hover{color:#E6EDF3}
+  .partinfo .pi-name{font-size:16px;font-weight:600;margin-bottom:3px;padding-right:18px}
+  .partinfo .pi-tech{font-size:12px;color:#6E767F;margin-bottom:8px;font-family:ui-monospace,monospace}
+  .partinfo .pi-row{display:flex;justify-content:space-between;gap:12px;color:#8B949E;font-size:13px;
+                    padding:2px 0}
+  .partinfo .pi-row b{color:#E6EDF3;font-weight:500;text-align:right}
+  .partinfo .pi-state{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px}
+  .partinfo .pi-state i{width:9px;height:9px;border-radius:2px;display:inline-block}
 </style>
 
 <div class="viewer" id="vwrSmall">
@@ -95,6 +109,7 @@
 <script>
 (function () {
   const PLATES = {"1": "waiting", "2": "waiting", "3": "waiting", "4": "waiting", "5": "waiting", "6": "waiting", "7": "waiting", "8": "waiting", "9": "waiting", "10": "waiting", "11": "waiting", "12": "waiting"};           // {"1":"waiting",...}
+  const PLATEINFO = {"1": {"c": "#8A9099", "cn": "šasi / zbytky", "t": "3:48", "g": 96, "n": 9, "fin": "", "pct": null}, "2": {"c": "#8A9099", "cn": "šasi / zbytky", "t": "3:34", "g": 82, "n": 14, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "5:54", "g": 172, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "1:20", "g": 54, "n": 1, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "2:26", "g": 83, "n": 1, "fin": "", "pct": null}, "6": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "4:01", "g": 137, "n": 2, "fin": "", "pct": null}, "7": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "3:45", "g": 112, "n": 8, "fin": "", "pct": null}, "8": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "0:20", "g": 2, "n": 1, "fin": "", "pct": null}, "9": {"c": "#2A47A8", "cn": "modrá — Royal Blue", "t": "4:28", "g": 161, "n": 3, "fin": "", "pct": null}, "10": {"c": "#2A47A8", "cn": "modrá — Royal Blue", "t": "3:42", "g": 108, "n": 7, "fin": "", "pct": null}, "11": {"c": "#2A2A2A", "cn": "černá — oči", "t": "0:31", "g": 5, "n": 2, "fin": "", "pct": null}, "12": {"c": "#6E7378", "cn": "TPU — Urban Grey", "t": "1:51", "g": 27, "n": 2, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
   const COLOR = {bila:0xF2EFE6, modra:0x2A47A8, cerna:0x2A2A2A, sasi:0x8A9099, tpu:0x6E7378, elektro:0x3A4048};
   const PLATE_COLOR = {3:'bila',4:'bila',5:'bila',6:'bila',7:'bila',8:'bila',
                        9:'modra',10:'modra',11:'cerna',12:'tpu',1:'sasi',2:'sasi'};
@@ -166,6 +181,7 @@
           {color, metalness: metal, roughness: rough, side: THREE.DoubleSide}));
         mesh.applyMatrix4(new THREE.Matrix4().fromArray(p.m));
         mesh.applyMatrix4(new THREE.Matrix4().makeRotationX(-Math.PI / 2));   // MuJoCo Z-up → Y-up
+        mesh.userData = {name: p.name, plate: p.plate, state};
         group.add(mesh);
       });
 
@@ -175,16 +191,33 @@
       S.size = box.getSize(new THREE.Vector3());
       S.ready = true;
       place();
+      window.__dbg = {camera, group, THREE, ray: null};
       window.__duck = Object.assign(window.__duck || {}, {
         meshes: (window.__duck && window.__duck.meshes) || group.children.length,
         tris: meta.tri_total});
 
-      let drag = false, lastX = 0;
-      canvas.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; canvas.style.cursor = 'grabbing'; });
-      window.addEventListener('pointerup', () => { drag = false; canvas.style.cursor = 'grab'; });
+      let drag = false, lastX = 0, downX = 0, downY = 0, downT = 0, moved = 0;
+      canvas.addEventListener('pointerdown', e => {
+        drag = true; lastX = e.clientX; downX = e.clientX; downY = e.clientY;
+        downT = performance.now(); moved = 0; canvas.style.cursor = 'grabbing';
+      });
+      window.addEventListener('pointerup', e => {
+        drag = false; canvas.style.cursor = 'grab';
+        if (!opts || !opts.onPick) return;                       // klik (ne tah) → vybrat díl
+        if (moved > 8 || performance.now() - downT > 700) return;
+        const r = canvas.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+        const ray = new THREE.Raycaster();
+        ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1,
+                                            -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+        const hit = ray.intersectObjects(group.children, false)[0];
+        opts.onPick(hit ? hit.object : null);
+      });
       window.addEventListener('pointermove', e => {
         if (!drag) return;
-        const dx = e.clientX - lastX; lastX = e.clientX; S.vel = dx * 0.02;
+        const dx = e.clientX - lastX; lastX = e.clientX;
+        moved += Math.abs(dx) + Math.abs(e.clientY - downY);
+        S.vel = dx * 0.02;
       });
       window.addEventListener('resize', place);
     }).catch(e => {
@@ -209,7 +242,14 @@
     })(last);
 
     return {
-      activate(on) { S.active = on; if (on) place(); }
+      activate(on) { S.active = on; if (on) place(); },
+      highlight(mesh) {
+        group.children.forEach(m => {
+          if (!m.material || !m.material.emissive) return;
+          if (m === mesh) { m.material.emissive.setHex(0x2b4cff); m.material.emissiveIntensity = 0.5; }
+          else { m.material.emissive.setHex(0x000000); m.material.emissiveIntensity = 0; }
+        });
+      }
     };
   }
 
@@ -240,7 +280,8 @@
     document.body.classList.toggle('model-tab', name === 'model');
     if (name === 'model') {
       if (!big) big = safeViewer(document.getElementById('duck3dBig'),
-                                 document.getElementById('vfbBig'), {fill: 1.14});
+                                 document.getElementById('vfbBig'),
+                                 {fill: 1.14, onPick: mesh => showPart(mesh)});
       if (big) big.activate(true);
       if (small) small.activate(false);
     } else {
@@ -252,13 +293,58 @@
 
   window.__showTab = show;   // použitelné i před bootem (testy, deep link)
 
-  // Skript je vložený v hlavičce, tedy DŘÍV než záložky a panely v DOM —
-  // bez tohohle čekání se posluchači navěsí na prázdný seznam a klikání nic nedělá.
+  // --- info o dílu po kliknutí (jen ve velkém náhledu) ---
+  // Skript je v hlavičce, takže panel v DOM ještě není → hledat až při kliknutí.
+  const PI = {box: null};
+
+  function stateOf(plate) {
+    if (!plate) return {txt: 'elektronika — dodá kamarád', color: '#3A4048'};
+    const st = PLATES[String(plate)] || 'waiting';
+    const info = PLATEINFO[String(plate)] || {};
+    if (st === 'done') return {txt: 'vytištěno' + (info.fin ? ' ' + info.fin : ''), color: '#3FB950'};
+    if (st === 'printing') return {txt: 'tiskne se' + (info.pct != null ? ' · ' + Math.round(info.pct) + ' %' : ''),
+                                   color: '#E3B341'};
+    return {txt: 'čeká na tisk', color: '#4A5464'};
+  }
+
+  function showPart(mesh) {
+    if (!PI.box) PI.box = document.getElementById('partinfo');
+    if (!PI.box) return;
+    if (big) big.highlight(mesh);
+    if (!mesh) { PI.box.hidden = true; return; }
+    const ud = mesh.userData || {};
+    const info = ud.plate ? (PLATEINFO[String(ud.plate)] || {}) : {};
+    const nice = (ud.name || '').replace(/_/g, ' ');
+    document.getElementById('piName').textContent = nice ? nice[0].toUpperCase() + nice.slice(1) : 'díl';
+    document.getElementById('piTech').textContent = ud.name || '';
+    document.getElementById('piPlate').textContent = ud.plate ? 'deska ' + ud.plate : '—';
+    document.getElementById('piMat').textContent = ud.plate ? (info.cn || '') : 'elektronika';
+    document.getElementById('piTG').textContent = ud.plate
+      ? (info.t || '') + ' · ' + (info.g || '') + ' g' + (info.n > 1 ? ' (celá deska)' : '')
+      : '—';
+    const st = stateOf(ud.plate);
+    const el = document.getElementById('piState');
+    el.textContent = '';
+    const dot = document.createElement('i');
+    dot.style.background = st.color;
+    el.appendChild(dot);
+    el.appendChild(document.createTextNode(st.txt));
+    PI.box.hidden = false;
+  }
+  window.__showPart = showPart;
+
+  function bindPanelClose() {
+    const piX = document.getElementById('piX');
+    if (piX) piX.addEventListener('click', () => showPart(null));
+  }
+
+  // Posluchače až po DOMContentLoaded: skript je v hlavičce, tedy dřív než záložky a panely.
   function boot() {
     document.querySelectorAll('.tabs button').forEach(b => {
       b.addEventListener('click', () => show(b.dataset.tab));
       b.addEventListener('touchend', e => { e.preventDefault(); show(b.dataset.tab); }, {passive: false});
     });
+    bindPanelClose();
     small = safeViewer(document.getElementById('duck3d'), document.getElementById('vfb'));
     if (small) small.activate(true);
     if (location.hash === '#model') show('model');
@@ -268,7 +354,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:23</b></div>
+    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:34</b></div>
   </div>
 </header>
 
@@ -287,7 +373,7 @@
 
 <div class="bar"><i style="width:0.0%"></i></div>
 <div class="barrow"><span>0 % hotovo &nbsp;·&nbsp; zbývá 35:46 a 1040 g</span>
-<span></span></div>
+<span>{'1': {'c': '#8A9099', 'cn': 'šasi / zbytky', 't': '3:48', 'g': 96, 'n': 9, 'fin': '', 'pct': None}, '2': {'c': '#8A9099', 'cn': 'šasi / zbytky', 't': '3:34', 'g': 82, 'n': 14, 'fin': '', 'pct': None}, '3': {'c': '#F2EFE6', 'cn': 'bílá — Pristine White', 't': '5:54', 'g': 172, 'n': 1, 'fin': '', 'pct': None}, '4': {'c': '#F2EFE6', 'cn': 'bílá — Pristine White', 't': '1:20', 'g': 54, 'n': 1, 'fin': '', 'pct': None}, '5': {'c': '#F2EFE6', 'cn': 'bílá — Pristine White', 't': '2:26', 'g': 83, 'n': 1, 'fin': '', 'pct': None}, '6': {'c': '#F2EFE6', 'cn': 'bílá — Pristine White', 't': '4:01', 'g': 137, 'n': 2, 'fin': '', 'pct': None}, '7': {'c': '#F2EFE6', 'cn': 'bílá — Pristine White', 't': '3:45', 'g': 112, 'n': 8, 'fin': '', 'pct': None}, '8': {'c': '#F2EFE6', 'cn': 'bílá — Pristine White', 't': '0:20', 'g': 2, 'n': 1, 'fin': '', 'pct': None}, '9': {'c': '#2A47A8', 'cn': 'modrá — Royal Blue', 't': '4:28', 'g': 161, 'n': 3, 'fin': '', 'pct': None}, '10': {'c': '#2A47A8', 'cn': 'modrá — Royal Blue', 't': '3:42', 'g': 108, 'n': 7, 'fin': '', 'pct': None}, '11': {'c': '#2A2A2A', 'cn': 'černá — oči', 't': '0:31', 'g': 5, 'n': 2, 'fin': '', 'pct': None}, '12': {'c': '#6E7378', 'cn': 'TPU — Urban Grey', 't': '1:51', 'g': 27, 'n': 2, 'fin': '', 'pct': None}}</span></div>
 
 <div class="grid">
       <div class="card ">
@@ -453,7 +539,16 @@
       <span><i style="background:#4A5464"></i>čeká</span>
       <span><i style="background:#3A4048"></i>elektronika</span>
     </div>
-    <div class="hint">táhni pro otočení</div>
+    <div class="partinfo" id="partinfo" hidden>
+      <button class="pi-x" id="piX" aria-label="zavřít">×</button>
+      <div class="pi-name" id="piName"></div>
+      <div class="pi-tech" id="piTech"></div>
+      <div class="pi-row"><span>deska</span><b id="piPlate"></b></div>
+      <div class="pi-row"><span>materiál</span><b id="piMat"></b></div>
+      <div class="pi-row"><span>čas / gramy</span><b id="piTG"></b></div>
+      <div class="pi-state" id="piState"></div>
+    </div>
+    <div class="hint">táhni pro otočení · klikni na díl</div>
   </div>
 </div>
 </body></html>

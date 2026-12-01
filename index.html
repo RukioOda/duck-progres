@@ -213,10 +213,25 @@
     };
   }
 
-  const smallEl = document.getElementById('duck3d');
-  const small = smallEl ? makeViewer(smallEl, document.getElementById('vfb')) : null;
-  let big = null;
-  if (small) small.activate(true);
+  // 3D se nesmí nikdy postavit přes záložky: bez WebGL (starý prohlížeč,
+  // in-app browser v Telegramu) by výjimka zabila celej skript a nic by nešlo kliknout.
+  function safeViewer(canvas, fb, opts) {
+    if (!window.THREE || !canvas) {
+      if (canvas) canvas.style.display = 'none';
+      if (fb) fb.style.display = 'block';
+      return null;
+    }
+    try {
+      return makeViewer(canvas, fb, opts);
+    } catch (e) {
+      console.warn('viewer:', e);
+      canvas.style.display = 'none';
+      if (fb) fb.style.display = 'block';
+      return null;
+    }
+  }
+
+  let small = null, big = null;
 
   function show(name) {
     document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
@@ -224,23 +239,30 @@
     // na záložce Model nemá malý náhled v hlavičce co dělat
     document.body.classList.toggle('model-tab', name === 'model');
     if (name === 'model') {
-      if (!big) big = makeViewer(document.getElementById('duck3dBig'), document.getElementById('vfbBig'), {fill: 1.14});
-      big.activate(true);
+      if (!big) big = safeViewer(document.getElementById('duck3dBig'),
+                                 document.getElementById('vfbBig'), {fill: 1.14});
+      if (big) big.activate(true);
       if (small) small.activate(false);
     } else {
       if (big) big.activate(false);
       if (small) small.activate(true);
     }
-    history.replaceState(null, '', name === 'model' ? '#model' : '');
+    try { history.replaceState(null, '', name === 'model' ? '#model' : ''); } catch (e) { /* in-app browser */ }
   }
-  document.querySelectorAll('.tabs button').forEach(b =>
-    b.addEventListener('click', () => show(b.dataset.tab)));
+
+  document.querySelectorAll('.tabs button').forEach(b => {
+    b.addEventListener('click', () => show(b.dataset.tab));
+    b.addEventListener('touchend', e => { e.preventDefault(); show(b.dataset.tab); }, {passive: false});
+  });
   window.__showTab = show;
+
+  small = safeViewer(document.getElementById('duck3d'), document.getElementById('vfb'));
+  if (small) small.activate(true);
   if (location.hash === '#model') show('model');
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:06</b></div>
+    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:21</b></div>
   </div>
 </header>
 

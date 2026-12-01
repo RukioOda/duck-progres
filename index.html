@@ -66,6 +66,7 @@
   .tabs button.on{background:#1E2634;border-color:#3A4B6B;color:#E6EDF3}
   .pane{display:none}
   .pane.on{display:block}
+  body.model-tab #vwrSmall{display:none}
 
   .bigviewer{position:relative;height:660px;border-radius:18px;overflow:hidden;border:1px solid #232832;
              background:radial-gradient(120% 90% at 50% 0%,#1b2130 0%,#101317 72%)}
@@ -220,6 +221,8 @@
   function show(name) {
     document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+    // na záložce Model nemá malý náhled v hlavičce co dělat
+    document.body.classList.toggle('model-tab', name === 'model');
     if (name === 'model') {
       if (!big) big = makeViewer(document.getElementById('duck3dBig'), document.getElementById('vfbBig'));
       big.activate(true);
@@ -237,7 +240,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:02</b></div>
+    <div class="stamp">aktualizováno<br><b>1. 12. 2026 16:04</b></div>
   </div>
 </header>
 

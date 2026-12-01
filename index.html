@@ -68,7 +68,7 @@
 <header>
   <div>
     <h1>Open Duck Mini <span>·</span> R2-D2</h1>
-    <div class="sub">tiskový progres · 11 desek · Prusa CORE One, 0,4 mm, 0,20 mm SPEED</div>
+    <div class="sub">tiskový progres · 10 desek · Prusa CORE One, 0,4 mm, 0,20 mm SPEED</div>
   </div>
   <div class="rightcol">
     <style>
@@ -153,10 +153,10 @@
 <script src="three.min.js"></script>
 <script>
 (function () {
-  const PLATES = {"1": "waiting", "2": "waiting", "3": "waiting", "4": "waiting", "5": "waiting", "6": "waiting", "7": "waiting", "8": "waiting", "9": "waiting", "10": "waiting", "11": "waiting"};           // {"1":"waiting",...}
-  const PLATEINFO = {"1": {"c": "#8A9099", "cn": "šasi / zbytky", "t": "3:48", "g": 96, "n": 9, "fin": "", "pct": null}, "2": {"c": "#8A9099", "cn": "šasi / zbytky", "t": "3:34", "g": 82, "n": 14, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "5:54", "g": 172, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "1:20", "g": 54, "n": 1, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "2:26", "g": 83, "n": 1, "fin": "", "pct": null}, "6": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "5:28", "g": 192, "n": 5, "fin": "", "pct": null}, "7": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "1:50", "g": 52, "n": 6, "fin": "", "pct": null}, "8": {"c": "#2A47A8", "cn": "modrá — Royal Blue", "t": "2:43", "g": 102, "n": 2, "fin": "", "pct": null}, "9": {"c": "#2A47A8", "cn": "modrá — Royal Blue", "t": "5:29", "g": 174, "n": 8, "fin": "", "pct": null}, "10": {"c": "#2A2A2A", "cn": "černá — oči", "t": "0:31", "g": 5, "n": 2, "fin": "", "pct": null}, "11": {"c": "#6E7378", "cn": "TPU — Urban Grey", "t": "1:51", "g": 27, "n": 2, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
+  const PLATES = {"1": "waiting", "2": "waiting", "3": "waiting", "4": "waiting", "5": "waiting", "6": "waiting", "7": "waiting", "8": "waiting", "9": "waiting", "10": "waiting"};           // {"1":"waiting",...}
+  const PLATEINFO = {"1": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "5:54", "g": 172, "n": 1, "fin": "", "pct": null}, "2": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "1:20", "g": 54, "n": 1, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "2:26", "g": 83, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "5:29", "g": 188, "n": 5, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "1:51", "g": 52, "n": 6, "fin": "", "pct": null}, "6": {"c": "#2A47A8", "cn": "modrá — Royal Blue", "t": "2:45", "g": 102, "n": 2, "fin": "", "pct": null}, "7": {"c": "#2A47A8", "cn": "modrá — Royal Blue", "t": "5:33", "g": 175, "n": 8, "fin": "", "pct": null}, "8": {"c": "#8A9099", "cn": "šasi / zbytky", "t": "3:57", "g": 99, "n": 10, "fin": "", "pct": null}, "9": {"c": "#8A9099", "cn": "šasi / zbytky", "t": "3:43", "g": 83, "n": 15, "fin": "", "pct": null}, "10": {"c": "#6E7378", "cn": "TPU — Urban Grey", "t": "1:49", "g": 26, "n": 2, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
   const COLOR = {bila:0xF2EFE6, modra:0x2A47A8, cerna:0x2A2A2A, sasi:0x8A9099, tpu:0x6E7378, elektro:0x3A4048};
-  const PLATE_COLOR = {"1": "sasi", "2": "sasi", "3": "bila", "4": "bila", "5": "bila", "6": "bila", "7": "bila", "8": "modra", "9": "modra", "10": "cerna", "11": "tpu"};   // {"1":"sasi","3":"bila",…} — odvozeno ze slicingu
+  const PLATE_COLOR = {"1": "bila", "2": "bila", "3": "bila", "4": "bila", "5": "bila", "6": "modra", "7": "modra", "8": "sasi", "9": "sasi", "10": "tpu"};   // {"1":"sasi","3":"bila",…} — odvozeno ze slicingu
 
   // model se stahuje jednou, oba náhledy (malý v hlavičce i velký v záložce) ho sdílejí
   const dataP = window.THREE
@@ -462,7 +462,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 23:19</b></div>
+    <div class="stamp">aktualizováno<br><b>2. 12. 2026 00:50</b></div>
   </div>
 </header>
 
@@ -474,44 +474,20 @@
 <div class="pane on" id="pane-prehled">
 
 <div class="stats">
-  <div class="stat"><b>0<i> / 11 desek</i></b><span>vytištěno</span></div>
-  <div class="stat"><b>0.00<i> / 1.04 kg</i></b><span>filamentu</span></div>
-  <div class="stat"><b>0:00<i> / 34:59 h</i></b><span>času tisku</span></div>
+  <div class="stat"><b>0<i> / 10 desek</i></b><span>vytištěno</span></div>
+  <div class="stat"><b>0.00<i> / 1.03 kg</i></b><span>filamentu</span></div>
+  <div class="stat"><b>0:00<i> / 34:52 h</i></b><span>času tisku</span></div>
 </div>
 
 <div class="bar"><i style="width:0.0%"></i></div>
-<div class="barrow"><span>0 % hotovo &nbsp;·&nbsp; zbývá 34:59 a 1038 g</span>
+<div class="barrow"><span>0 % hotovo &nbsp;·&nbsp; zbývá 34:52 a 1035 g</span>
 <span></span></div>
 
 <div class="grid">
       <div class="card ">
-        <div class="strip" style="background:#8A9099"></div>
-        <div class="body">
-          <div class="num">deska 1<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">roll držáky, head mounty, rozperky nohou</div>
-          <div class="meta"><span class="dot" style="background:#8A9099"></span>šasi / zbytky
-            · 9 dílů</div>
-          <div class="figs"><b>3:48</b><span>96 g</span>
-            </div>
-          
-        </div>
-      </div>
-      <div class="card ">
-        <div class="strip" style="background:#8A9099"></div>
-        <div class="body">
-          <div class="num">deska 2<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">držáky motorů, knee a neck panely</div>
-          <div class="meta"><span class="dot" style="background:#8A9099"></span>šasi / zbytky
-            · 14 dílů</div>
-          <div class="figs"><b>3:34</b><span>82 g</span>
-            </div>
-          
-        </div>
-      </div>
-      <div class="card ">
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
-          <div class="num">deska 3<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="num">deska 1<span class="badge" style="color:#7D8590">○ čeká</span></div>
           <div class="name">hlava (dome) — největší kus</div>
           <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
             · 1 díl</div>
@@ -523,7 +499,7 @@
       <div class="card ">
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
-          <div class="num">deska 4<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="num">deska 2<span class="badge" style="color:#7D8590">○ čeká</span></div>
           <div class="name">spodní deska hlavy</div>
           <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
             · 1 díl</div>
@@ -535,7 +511,7 @@
       <div class="card ">
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
-          <div class="num">deska 5<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="num">deska 3<span class="badge" style="color:#7D8590">○ čeká</span></div>
           <div class="name">střed těla — spodek</div>
           <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
             · 1 díl</div>
@@ -547,11 +523,11 @@
       <div class="card ">
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
-          <div class="num">deska 6<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">čelo trupu, vršek těla, trunk zdola</div>
+          <div class="num">deska 4<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="name">čelo trupu, vršek těla, trunk zdola, reprák, chodidla</div>
           <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
             · 5 dílů</div>
-          <div class="figs"><b>5:28</b><span>192 g</span>
+          <div class="figs"><b>5:29</b><span>188 g</span>
             </div>
           
         </div>
@@ -559,11 +535,11 @@
       <div class="card ">
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
-          <div class="num">deska 7<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="num">deska 5<span class="badge" style="color:#7D8590">○ čeká</span></div>
           <div class="name">drobnosti — flash, reprák, podrážky PLA</div>
           <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
             · 6 dílů</div>
-          <div class="figs"><b>1:50</b><span>52 g</span>
+          <div class="figs"><b>1:51</b><span>52 g</span>
             </div>
           
         </div>
@@ -571,11 +547,11 @@
       <div class="card ">
         <div class="strip" style="background:#2A47A8"></div>
         <div class="body">
-          <div class="num">deska 8<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="num">deska 6<span class="badge" style="color:#7D8590">○ čeká</span></div>
           <div class="name">cache panely</div>
           <div class="meta"><span class="dot" style="background:#2A47A8"></span>modrá — Royal Blue
             · 2 díly</div>
-          <div class="figs"><b>2:43</b><span>102 g</span>
+          <div class="figs"><b>2:45</b><span>102 g</span>
             </div>
           
         </div>
@@ -583,23 +559,35 @@
       <div class="card ">
         <div class="strip" style="background:#2A47A8"></div>
         <div class="body">
-          <div class="num">deska 9<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">zadek, trunk top, baterie, anténky</div>
+          <div class="num">deska 7<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="name">zadek, trunk top, baterie, anténky, boky chodidel</div>
           <div class="meta"><span class="dot" style="background:#2A47A8"></span>modrá — Royal Blue
             · 8 dílů</div>
-          <div class="figs"><b>5:29</b><span>174 g</span>
+          <div class="figs"><b>5:33</b><span>175 g</span>
             </div>
           
         </div>
       </div>
       <div class="card ">
-        <div class="strip" style="background:#2A2A2A"></div>
+        <div class="strip" style="background:#8A9099"></div>
         <div class="body">
-          <div class="num">deska 10<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">oči</div>
-          <div class="meta"><span class="dot" style="background:#2A2A2A"></span>černá — oči
-            · 2 díly</div>
-          <div class="figs"><b>0:31</b><span>5 g</span>
+          <div class="num">deska 8<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="name">roll držáky, head mounty, rozperky, oči</div>
+          <div class="meta"><span class="dot" style="background:#8A9099"></span>šasi / zbytky
+            · 10 dílů</div>
+          <div class="figs"><b>3:57</b><span>99 g</span>
+            </div>
+          
+        </div>
+      </div>
+      <div class="card ">
+        <div class="strip" style="background:#8A9099"></div>
+        <div class="body">
+          <div class="num">deska 9<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="name">držáky motorů, knee a neck panely, oko</div>
+          <div class="meta"><span class="dot" style="background:#8A9099"></span>šasi / zbytky
+            · 15 dílů</div>
+          <div class="figs"><b>3:43</b><span>83 g</span>
             </div>
           
         </div>
@@ -607,11 +595,11 @@
       <div class="card ">
         <div class="strip" style="background:#6E7378"></div>
         <div class="body">
-          <div class="num">deska 11<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">podrážky</div>
+          <div class="num">deska 10<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="name">podrážky TPU</div>
           <div class="meta"><span class="dot" style="background:#6E7378"></span>TPU — Urban Grey
             · 2 díly</div>
-          <div class="figs"><b>1:51</b><span>27 g</span>
+          <div class="figs"><b>1:49</b><span>26 g</span>
             </div>
           
         </div>
@@ -619,7 +607,7 @@
 </div>
 
 <footer>
-  <span>další: deska 1 — roll držáky, head mounty, rozperky nohou (3:48, 96 g)</span>
+  <span>další: deska 1 — hlava (dome) — největší kus (5:54, 172 g)</span>
   <span class="legend">barvy: bílá tělo · modré akcenty · černé oči · šedé šasi · TPU podrážky</span>
 </footer>
 </div>

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<script>window.__REV = "1. 12. 2026 17:55";</script>
 <title>Open Duck Mini — progres tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -414,10 +415,28 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+
+  // --- živá data: stránka se cachuje 10 min, ale status.json dotsahujeme s obchvatem cache.
+  // Když se rev (verze buildu) liší, načteme stránku znovu s cache-busterem, takže
+  // progres se objeví do minuty po tom, co cron zapíše nový stav.
+  (function watchLive() {
+    const REV = window.__REV || '';
+    if (!REV) return;
+    const tick = () => fetch('status.json?ts=' + Date.now(), {cache: 'no-store'})
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => {
+        if (d && d.rev && d.rev !== REV) {
+          location.replace(location.pathname + '?v=' + encodeURIComponent(d.rev.replace(/[^0-9]/g, '')) + location.hash);
+        }
+      })
+      .catch(() => {});
+    setInterval(tick, 60000);
+    setTimeout(tick, 5000);          // první kontrola brzy po načtení
+  })();
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>1. 12. 2026 17:28</b></div>
+    <div class="stamp">aktualizováno<br><b>1. 12. 2026 17:55</b></div>
   </div>
 </header>
 

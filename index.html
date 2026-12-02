@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>window.__REV = "2. 12. 2026 10:03";window.__TOTALS = {"t": "34:52", "done": "0:00", "left": "34:52", "g": 1035, "g_done": 0, "pct": 0};</script>
+<script>window.__REV = "2. 12. 2026 10:05";window.__TOTALS = {"t": "34:52", "done": "0:00", "left": "34:52", "g": 1035, "g_done": 0, "pct": 0};</script>
 <title>Open Duck Mini — progres tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -168,12 +168,15 @@
     const ud = mesh.userData || {}, plate = ud.plate;
     const m = mesh.material;
     let color, metal = 0.05, rough = 0.55;
+    // PLATE_COLOR nese klíč skupiny ("1-bila", "4-sasi"), paleta je krátká
+    // ("bila", "sasi") — bez zkrácení barev vrací undefined a mesh zčerná.
+    const fil = plate ? ((PLATE_COLOR[plate] || 'sasi').split('-').pop()) : '';
     if (finished) {                              // hotový model: barvy filamentu
-      color = plate ? COLOR[PLATE_COLOR[plate] || 'sasi'] : COLOR.elektro;
+      color = plate ? (COLOR[fil] || COLOR.sasi) : COLOR.elektro;
       metal = plate ? 0.05 : 0.3; rough = plate ? 0.5 : 0.6;
     } else {
       const st = plate ? (PLATES[String(plate)] || 'waiting') : 'elektro';
-      if (st === 'done') color = COLOR[PLATE_COLOR[plate] || 'sasi'];
+      if (st === 'done') color = COLOR[fil] || COLOR.sasi;
       else if (st === 'printing') { color = 0xE3B341; metal = 0.15; rough = 0.4; }
       else if (st === 'waiting') { color = 0x5E6B7C; rough = 0.72; }
       else { color = COLOR.elektro; metal = 0.3; rough = 0.6; }
@@ -466,7 +469,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>2. 12. 2026 10:03</b></div>
+    <div class="stamp">aktualizováno<br><b>2. 12. 2026 10:05</b></div>
   </div>
 </header>
 

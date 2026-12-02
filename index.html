@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>window.__REV = "2. 12. 2026 09:42";window.__TOTALS = {"t": "34:52", "done": "0:00", "left": "34:52", "g": 1035, "g_done": 0, "pct": 0};</script>
+<script>window.__REV = "2. 12. 2026 09:43";window.__TOTALS = {"t": "34:52", "done": "0:00", "left": "34:52", "g": 1035, "g_done": 0, "pct": 0};</script>
 <title>Open Duck Mini — progres tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -452,7 +452,11 @@
       .then(r => (r.ok ? r.json() : null))
       .then(d => {
         if (d && d.rev && d.rev !== REV) {
-          location.replace(location.pathname + '?v=' + encodeURIComponent(d.rev.replace(/[^0-9]/g, '')) + location.hash);
+          const digits = d.rev.replace(/[^0-9]/g, '');
+          // CDN může chvíli servírovat starý status.json — bez téhle pojistky
+          // se stránka reloaduje pořád dokola, protože rev nikdy nesedne
+          if (new URLSearchParams(location.search).get('v') === digits) return;
+          location.replace(location.pathname + '?v=' + digits + location.hash);
         }
       })
       .catch(() => {});
@@ -462,7 +466,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>2. 12. 2026 09:42</b></div>
+    <div class="stamp">aktualizováno<br><b>2. 12. 2026 09:43</b></div>
   </div>
 </header>
 

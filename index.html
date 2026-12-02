@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>window.__REV = "2. 12. 2026 09:43";window.__TOTALS = {"t": "34:52", "done": "0:00", "left": "34:52", "g": 1035, "g_done": 0, "pct": 0};</script>
+<script>window.__REV = "2. 12. 2026 10:03";window.__TOTALS = {"t": "34:52", "done": "0:00", "left": "34:52", "g": 1035, "g_done": 0, "pct": 0};</script>
 <title>Open Duck Mini — progres tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -144,7 +144,7 @@
   <div class="vlegend">
     <span><i style="background:#3FB950"></i>vytištěno</span>
     <span><i style="background:#E3B341"></i>tiskne se</span>
-    <span><i style="background:#4A5464"></i>čeká</span>
+    <span><i style="background:#5E6B7C"></i>čeká</span>
   </div>
   <div class="hint">táhni pro otočení · klikni pro detail</div>
 </div>
@@ -175,7 +175,7 @@
       const st = plate ? (PLATES[String(plate)] || 'waiting') : 'elektro';
       if (st === 'done') color = COLOR[PLATE_COLOR[plate] || 'sasi'];
       else if (st === 'printing') { color = 0xE3B341; metal = 0.15; rough = 0.4; }
-      else if (st === 'waiting') { color = 0x4A5464; rough = 0.78; }
+      else if (st === 'waiting') { color = 0x5E6B7C; rough = 0.72; }
       else { color = COLOR.elektro; metal = 0.3; rough = 0.6; }
     }
     m.color.setHex(color); m.metalness = metal; m.roughness = rough;
@@ -347,7 +347,7 @@
                                    {fill: 1.06, onPick: mesh => showPart(mesh)});
       if (prog) prog.activate(true);
       if (small) small.activate(false);
-      setMode(document.body.dataset.mode || 'prog');
+      setMode(document.body.dataset.mode || 'fin');
     } else {
       if (prog) prog.activate(false);
       if (small) small.activate(true);
@@ -366,7 +366,7 @@
     document.body.dataset.mode = mode;
     document.querySelectorAll('.modebar button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
     const cap = document.getElementById('modelCaption');
-    if (cap) cap.textContent = fin ? 'hotový — barvy filamentu' : 'progres — co už je hotové';
+    if (cap) cap.textContent = fin ? 'barvy podle plánu — takhle to bude vypadat' : 'progres — co už je hotové';
     const lp = document.getElementById('legendProg'), lf = document.getElementById('legendFin');
     if (lp) lp.hidden = fin;
     if (lf) lf.hidden = !fin;
@@ -382,7 +382,7 @@
     if (st === 'done') return {txt: 'vytištěno' + (info.fin ? ' ' + info.fin : ''), color: '#3FB950'};
     if (st === 'printing') return {txt: 'tiskne se' + (info.pct != null ? ' · ' + Math.round(info.pct) + ' %' : ''),
                                    color: '#E3B341'};
-    return {txt: 'čeká na tisk', color: '#4A5464'};
+    return {txt: 'čeká na tisk', color: '#5E6B7C'};
   }
 
   function showPart(mesh) {
@@ -414,7 +414,7 @@
         ' · ' + t.g_done + '/' + t.g + ' g (' + Math.round(t.pct) + ' %)';
     }
     PI.box.hidden = false;
-    setMode(document.body.dataset.mode || 'prog');
+    setMode(document.body.dataset.mode || 'fin');
   }
   window.__showPart = showPart;
 
@@ -466,7 +466,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>2. 12. 2026 09:43</b></div>
+    <div class="stamp">aktualizováno<br><b>2. 12. 2026 10:03</b></div>
   </div>
 </header>
 
@@ -618,8 +618,8 @@
 
 <div class="pane" id="pane-model">
   <div class="modebar">
-    <button data-mode="prog" class="on">Progres</button>
-    <button data-mode="fin">Hotový</button>
+    <button data-mode="fin" class="on">Barvy</button>
+    <button data-mode="prog">Progres</button>
   </div>
   <div class="bigviewer">
     <canvas id="duck3dBig"></canvas>
@@ -628,7 +628,7 @@
     <div class="vlegend" id="legendProg">
       <span><i style="background:#3FB950"></i>vytištěno</span>
       <span><i style="background:#E3B341"></i>tiskne se</span>
-      <span><i style="background:#4A5464"></i>čeká</span>
+      <span><i style="background:#5E6B7C"></i>čeká</span>
     </div>
     <div class="vlegend" id="legendFin" hidden>
       <span><i style="background:#F2EFE6"></i>bílá — tělo, hlava</span>

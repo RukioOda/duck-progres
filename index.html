@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>window.__REV = "2. 12. 2026 10:05";window.__TOTALS = {"t": "34:52", "done": "0:00", "left": "34:52", "g": 1035, "g_done": 0, "pct": 0};</script>
+<script>window.__REV = "2. 12. 2026 10:09";window.__TOTALS = {"t": "34:52", "done": "0:00", "left": "34:52", "g": 1035, "g_done": 0, "pct": 0};</script>
 <title>Open Duck Mini — progres tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -369,7 +369,7 @@
     document.body.dataset.mode = mode;
     document.querySelectorAll('.modebar button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
     const cap = document.getElementById('modelCaption');
-    if (cap) cap.textContent = fin ? 'barvy podle plánu — takhle to bude vypadat' : 'progres — co už je hotové';
+    if (cap) cap.textContent = fin ? 'hotový — barvy filamentu podle plánu' : 'progres — co už je hotové';
     const lp = document.getElementById('legendProg'), lf = document.getElementById('legendFin');
     if (lp) lp.hidden = fin;
     if (lf) lf.hidden = !fin;
@@ -438,7 +438,7 @@
     });
     bindPanelClose();
     small = safeViewer(document.getElementById('duck3d'), document.getElementById('vfb'),
-                       {onClick: () => show('model')});
+                       {onClick: () => { show('model'); setMode('prog'); }});
     if (small) small.activate(true);
     if (location.hash === '#model') show('model');
   }
@@ -469,7 +469,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>2. 12. 2026 10:05</b></div>
+    <div class="stamp">aktualizováno<br><b>2. 12. 2026 10:09</b></div>
   </div>
 </header>
 
@@ -621,7 +621,7 @@
 
 <div class="pane" id="pane-model">
   <div class="modebar">
-    <button data-mode="fin" class="on">Barvy</button>
+    <button data-mode="fin" class="on">Hotový</button>
     <button data-mode="prog">Progres</button>
   </div>
   <div class="bigviewer">

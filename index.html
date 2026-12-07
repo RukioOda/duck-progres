@@ -2,8 +2,8 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>window.__REV = "2. 12. 2026 10:09";window.__TOTALS = {"t": "34:52", "done": "0:00", "left": "34:52", "g": 1035, "g_done": 0, "pct": 0};</script>
-<title>Open Duck Mini — progres tisku</title>
+<script>window.__REV = "7. 12. 2026 15:57";window.__TOTALS = {"t": "34 h 52", "done": "0 h 00", "left": "34 h 52", "g": 1035, "g_done": 0, "pct": 0};</script>
+<title>Open Duck Mini — průběh tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:#0F1115}
@@ -68,7 +68,7 @@
 <header>
   <div>
     <h1>Open Duck Mini <span>·</span> R2-D2</h1>
-    <div class="sub">tiskový progres · 10 desek · Prusa CORE One, 0,4 mm, 0,20 mm SPEED</div>
+    <div class="sub">průběh tisku · 10 desek · Prusa CORE One, tryska 0,4 mm, vrstva 0,20 mm</div>
   </div>
   <div class="rightcol">
     <style>
@@ -154,7 +154,7 @@
 <script>
 (function () {
   const PLATES = {"1": "waiting", "2": "waiting", "3": "waiting", "4": "waiting", "5": "waiting", "6": "waiting", "7": "waiting", "8": "waiting", "9": "waiting", "10": "waiting"};           // {"1":"waiting",...}
-  const PLATEINFO = {"1": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "5:54", "g": 172, "n": 1, "fin": "", "pct": null}, "2": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "1:20", "g": 54, "n": 1, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "2:26", "g": 83, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "5:29", "g": 188, "n": 5, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá — Pristine White", "t": "1:51", "g": 52, "n": 5, "fin": "", "pct": null}, "6": {"c": "#2A47A8", "cn": "modrá — Royal Blue", "t": "2:45", "g": 102, "n": 2, "fin": "", "pct": null}, "7": {"c": "#2A47A8", "cn": "modrá — Royal Blue", "t": "5:33", "g": 175, "n": 7, "fin": "", "pct": null}, "8": {"c": "#8A9099", "cn": "šasi / zbytky", "t": "3:57", "g": 99, "n": 7, "fin": "", "pct": null}, "9": {"c": "#8A9099", "cn": "šasi / zbytky", "t": "3:43", "g": 83, "n": 7, "fin": "", "pct": null}, "10": {"c": "#6E7378", "cn": "TPU — Urban Grey", "t": "1:49", "g": 26, "n": 1, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
+  const PLATEINFO = {"1": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 54", "g": 172, "n": 1, "fin": "", "pct": null}, "2": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 20", "g": 54, "n": 1, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "2 h 26", "g": 83, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 29", "g": 188, "n": 5, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 51", "g": 52, "n": 5, "fin": "", "pct": null}, "6": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "2 h 45", "g": 102, "n": 2, "fin": "", "pct": null}, "7": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 33", "g": 175, "n": 7, "fin": "", "pct": null}, "8": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 57", "g": 99, "n": 7, "fin": "", "pct": null}, "9": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 43", "g": 83, "n": 7, "fin": "", "pct": null}, "10": {"c": "#6E7378", "cn": "šedá TPU (Urban Grey)", "t": "1 h 49", "g": 26, "n": 1, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
   const COLOR = {bila:0xF2EFE6, modra:0x2A47A8, cerna:0x2A2A2A, sasi:0x8A9099, tpu:0x6E7378, elektro:0x3A4048};
   const PLATE_COLOR = {"1": "1-bila", "2": "1-bila", "3": "1-bila", "4": "1-bila", "5": "1-bila", "6": "2-modra", "7": "2-modra", "8": "4-sasi", "9": "4-sasi", "10": "5-tpu"};   // {"1":"sasi","3":"bila",…} — odvozeno ze slicingu
 
@@ -388,6 +388,28 @@
     return {txt: 'čeká na tisk', color: '#5E6B7C'};
   }
 
+  // české názvy dílů (STL názvy z repa jsou anglicky)
+  const CZ = {
+    foot_top: 'Vršek chodidla', foot_side: 'Bok chodidla',
+    foot_bottom_pla: 'Podrážka (PLA)', foot_bottom_tpu: 'Podrážka (TPU)',
+    knee_to_ankle_left_sheet: 'Koleno–kotník, levý panel', knee_to_ankle_right_sheet: 'Koleno–kotník, pravý panel',
+    leg_spacer: 'Rozpěrka nohy',
+    left_roll_to_pitch: 'Držák otáčení, levý', right_roll_to_pitch: 'Držák otáčení, pravý',
+    roll_motor_bottom: 'Spodek držáku motoru', roll_motor_top: 'Vršek držáku motoru',
+    trunk_bottom: 'Spodek trupu', trunk_top: 'Vršek trupu',
+    neck_left_sheet: 'Krk, levý panel', neck_right_sheet: 'Krk, pravý panel',
+    head_pitch_to_yaw: 'Hlava: klopení → otáčení', head_yaw_to_roll: 'Hlava: otáčení → náklon',
+    head_roll_mount: 'Držák náklonu hlavy', head: 'Hlava (kupole)', head_bot_sheet: 'Spodní deska hlavy',
+    left_antenna_holder: 'Držák anténky, levý', right_antenna_holder: 'Držák anténky, pravý',
+    left_cache: 'Boční panel, levý', right_cache: 'Boční panel, pravý',
+    body_front: 'Čelo těla', body_middle_bottom: 'Spodní díl těla', body_middle_top: 'Horní díl těla',
+    body_back: 'Zadní díl těla', battery_pack_lid: 'Víko držáku baterie',
+    bulb: 'Žárovka (kontrolka)', flash_light_module: 'Blesk — tělo',
+    flash_reflector_interface: 'Blesk — reflektor',
+    left_eye: 'Oko, levé', right_eye: 'Oko, pravé',
+    speaker_interface: 'Držák reproduktoru', speaker_stand: 'Stojan reproduktoru'
+  };
+
   function showPart(mesh) {
     if (!PI.box) PI.box = document.getElementById('partinfo');
     if (!PI.box) return;
@@ -395,13 +417,14 @@
     if (!mesh) { PI.box.hidden = true; return; }
     const ud = mesh.userData || {};
     const info = ud.plate ? (PLATEINFO[String(ud.plate)] || {}) : {};
-    const nice = (ud.name || '').replace(/_/g, ' ');
-    document.getElementById('piName').textContent = nice ? nice[0].toUpperCase() + nice.slice(1) : 'díl';
-    document.getElementById('piTech').textContent = ud.name || '';
+    const key = (ud.name || '').replace(/\.stl$/, '');
+    const nice = key.replace(/_/g, ' ');
+    document.getElementById('piName').textContent = CZ[key] || (nice ? nice[0].toUpperCase() + nice.slice(1) : 'díl');
+    document.getElementById('piTech').textContent = key ? key + '.stl' : '';
     document.getElementById('piPlate').textContent = ud.plate ? 'deska ' + ud.plate : '—';
     document.getElementById('piMat').textContent = ud.plate ? (info.cn || '') : 'elektronika';
     document.getElementById('piTG').textContent = ud.plate
-      ? (info.t || '') + ' · ' + (info.g || '') + ' g' + (info.n > 1 ? ' (celá deska)' : '')
+      ? (info.t || '') + ' · ' + (info.g || '') + ' g' + (info.n > 1 ? ' za celou desku (' + info.n + ' dílů)' : '')
       : '—';
     const st = stateOf(ud.plate);
     const el = document.getElementById('piState');
@@ -469,7 +492,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>2. 12. 2026 10:09</b></div>
+    <div class="stamp">aktualizováno<br><b>7. 12. 2026 15:57</b></div>
   </div>
 </header>
 
@@ -481,13 +504,13 @@
 <div class="pane on" id="pane-prehled">
 
 <div class="stats">
-  <div class="stat"><b>0<i> / 10 desek</i></b><span>vytištěno</span></div>
-  <div class="stat"><b>0.00<i> / 1.03 kg</i></b><span>filamentu</span></div>
-  <div class="stat"><b>0:00<i> / 34:52 h</i></b><span>času tisku</span></div>
+  <div class="stat"><b>0<i> / 10</i></b><span>hotových desek</span></div>
+  <div class="stat"><b>0,00<i> / 1,03 kg</i></b><span>spotřebovaný filament</span></div>
+  <div class="stat"><b>0 h 00<i> / 34 h 52</i></b><span>odtiskaný čas</span></div>
 </div>
 
 <div class="bar"><i style="width:0.0%"></i></div>
-<div class="barrow"><span>0 % hotovo &nbsp;·&nbsp; zbývá 34:52 a 1035 g</span>
+<div class="barrow"><span>0 % hotovo &nbsp;·&nbsp; zbývá 34 h 52 a 1035 g filamentu</span>
 <span></span></div>
 
 <div class="grid">
@@ -495,10 +518,10 @@
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
           <div class="num">deska 1<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">hlava (dome) — největší kus</div>
-          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
+          <div class="name">hlava (kupole), největší díl</div>
+          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá (Prusa Pristine White)
             · 1 díl</div>
-          <div class="figs"><b>5:54</b><span>172 g</span>
+          <div class="figs"><b>5 h 54</b><span>172 g</span>
             </div>
           
         </div>
@@ -508,9 +531,9 @@
         <div class="body">
           <div class="num">deska 2<span class="badge" style="color:#7D8590">○ čeká</span></div>
           <div class="name">spodní deska hlavy</div>
-          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
+          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá (Prusa Pristine White)
             · 1 díl</div>
-          <div class="figs"><b>1:20</b><span>54 g</span>
+          <div class="figs"><b>1 h 20</b><span>54 g</span>
             </div>
           
         </div>
@@ -519,10 +542,10 @@
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
           <div class="num">deska 3<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">střed těla — spodek</div>
-          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
+          <div class="name">spodní díl těla</div>
+          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá (Prusa Pristine White)
             · 1 díl</div>
-          <div class="figs"><b>2:26</b><span>83 g</span>
+          <div class="figs"><b>2 h 26</b><span>83 g</span>
             </div>
           
         </div>
@@ -531,10 +554,10 @@
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
           <div class="num">deska 4<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">čelo trupu, vršek těla, trunk zdola, reprák, chodidla</div>
-          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
+          <div class="name">horní díl těla, čelo, spodek trupu, stojan reproduktoru, vršek chodidla</div>
+          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá (Prusa Pristine White)
             · 5 dílů</div>
-          <div class="figs"><b>5:29</b><span>188 g</span>
+          <div class="figs"><b>5 h 29</b><span>188 g</span>
             </div>
           
         </div>
@@ -543,10 +566,10 @@
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
           <div class="num">deska 5<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">drobnosti — flash, reprák, podrážky PLA</div>
-          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá — Pristine White
+          <div class="name">drobnosti: vršek chodidla, blesk a reflektor, držák reproduktoru, podrážky z PLA</div>
+          <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá (Prusa Pristine White)
             · 6 dílů</div>
-          <div class="figs"><b>1:51</b><span>52 g</span>
+          <div class="figs"><b>1 h 51</b><span>52 g</span>
             </div>
           
         </div>
@@ -555,10 +578,10 @@
         <div class="strip" style="background:#2A47A8"></div>
         <div class="body">
           <div class="num">deska 6<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">cache panely</div>
-          <div class="meta"><span class="dot" style="background:#2A47A8"></span>modrá — Royal Blue
+          <div class="name">boční panely (cache)</div>
+          <div class="meta"><span class="dot" style="background:#2A47A8"></span>modrá (Prusa Royal Blue)
             · 2 díly</div>
-          <div class="figs"><b>2:45</b><span>102 g</span>
+          <div class="figs"><b>2 h 45</b><span>102 g</span>
             </div>
           
         </div>
@@ -567,10 +590,10 @@
         <div class="strip" style="background:#2A47A8"></div>
         <div class="body">
           <div class="num">deska 7<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">zadek, trunk top, baterie, anténky, boky chodidel</div>
-          <div class="meta"><span class="dot" style="background:#2A47A8"></span>modrá — Royal Blue
+          <div class="name">zadní díl těla, vršek trupu, víko baterie, anténky, boky chodidel</div>
+          <div class="meta"><span class="dot" style="background:#2A47A8"></span>modrá (Prusa Royal Blue)
             · 8 dílů</div>
-          <div class="figs"><b>5:33</b><span>175 g</span>
+          <div class="figs"><b>5 h 33</b><span>175 g</span>
             </div>
           
         </div>
@@ -579,10 +602,10 @@
         <div class="strip" style="background:#8A9099"></div>
         <div class="body">
           <div class="num">deska 8<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">roll držáky, head mounty, rozperky, oko</div>
-          <div class="meta"><span class="dot" style="background:#8A9099"></span>šasi / zbytky
+          <div class="name">držáky otáčení, držáky hlavy, rozpěrky nohou, pravé oko</div>
+          <div class="meta"><span class="dot" style="background:#8A9099"></span>šedá — pomocné díly
             · 10 dílů</div>
-          <div class="figs"><b>3:57</b><span>99 g</span>
+          <div class="figs"><b>3 h 57</b><span>99 g</span>
             </div>
           
         </div>
@@ -591,10 +614,10 @@
         <div class="strip" style="background:#8A9099"></div>
         <div class="body">
           <div class="num">deska 9<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">držáky motorů, knee a neck panely, oko</div>
-          <div class="meta"><span class="dot" style="background:#8A9099"></span>šasi / zbytky
+          <div class="name">levé oko, držáky motorů, kolenní a krční panely</div>
+          <div class="meta"><span class="dot" style="background:#8A9099"></span>šedá — pomocné díly
             · 15 dílů</div>
-          <div class="figs"><b>3:43</b><span>83 g</span>
+          <div class="figs"><b>3 h 43</b><span>83 g</span>
             </div>
           
         </div>
@@ -603,10 +626,10 @@
         <div class="strip" style="background:#6E7378"></div>
         <div class="body">
           <div class="num">deska 10<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">podrážky TPU</div>
-          <div class="meta"><span class="dot" style="background:#6E7378"></span>TPU — Urban Grey
+          <div class="name">podrážky z TPU</div>
+          <div class="meta"><span class="dot" style="background:#6E7378"></span>šedá TPU (Urban Grey)
             · 2 díly</div>
-          <div class="figs"><b>1:49</b><span>26 g</span>
+          <div class="figs"><b>1 h 49</b><span>26 g</span>
             </div>
           
         </div>
@@ -614,20 +637,20 @@
 </div>
 
 <footer>
-  <span>další: deska 1 — hlava (dome) — největší kus (5:54, 172 g)</span>
-  <span class="legend">barvy: bílá tělo · modré akcenty · černé oči · šedé šasi · TPU podrážky</span>
+  <span>následuje deska 1 · hlava (kupole), největší díl — 5 h 54, 172 g</span>
+  <span class="legend">barvy: bílá = tělo a hlava · modrá = akcenty · šedá = pomocné díly · černá = oči · TPU = podrážky</span>
 </footer>
 </div>
 
 <div class="pane" id="pane-model">
   <div class="modebar">
-    <button data-mode="fin" class="on">Hotový</button>
-    <button data-mode="prog">Progres</button>
+    <button data-mode="fin" class="on">Hotový robot</button>
+    <button data-mode="prog">Stav tisku</button>
   </div>
   <div class="bigviewer">
     <canvas id="duck3dBig"></canvas>
     <img class="fallback" id="vfbBig" src="data:image/png;base64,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" alt="">
-    <div class="caption" id="modelCaption">progres — co už je hotové</div>
+    <div class="caption" id="modelCaption">barevně podle toho, co už je hotové</div>
     <div class="vlegend" id="legendProg">
       <span><i style="background:#3FB950"></i>vytištěno</span>
       <span><i style="background:#E3B341"></i>tiskne se</span>
@@ -648,12 +671,12 @@
       <div class="pi-detail">
         <div class="pi-row"><span>deska</span><b id="piPlate"></b></div>
         <div class="pi-row"><span>materiál</span><b id="piMat"></b></div>
-        <div class="pi-row"><span>čas desky</span><b id="piTG"></b></div>
+        <div class="pi-row"><span>celá deska</span><b id="piTG"></b></div>
         <div class="pi-state" id="piState"></div>
         <div class="pi-total" id="piTotal"></div>
       </div>
     </div>
-    <div class="hint">táhni pro otočení · klikni na díl</div>
+    <div class="hint">tažením otočíš model · kliknutím na díl zobrazíš detail</div>
   </div>
 </div>
 </body></html>

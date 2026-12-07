@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>window.__REV = "7. 12. 2026 16:12";window.__TOTALS = {"t": "37 h 26", "done": "0 h 00", "left": "37 h 13", "g": 1043, "g_done": 0, "pct": 1};</script>
+<script>window.__REV = "7. 12. 2026 16:13";window.__TOTALS = {"t": "37 h 26", "done": "0 h 00", "left": "37 h 13", "g": 1043, "g_done": 0, "pct": 1};</script>
 <title>Open Duck Mini — průběh tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -156,7 +156,9 @@
   const PLATES = {"1": "waiting", "2": "waiting", "3": "waiting", "4": "waiting", "5": "waiting", "6": "printing", "7": "waiting", "8": "waiting", "9": "waiting", "10": "waiting"};           // {"1":"waiting",...}
   const PLATEINFO = {"1": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 54", "g": 172, "n": 1, "fin": "", "pct": null}, "2": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 20", "g": 54, "n": 1, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "2 h 26", "g": 83, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 29", "g": 188, "n": 5, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 51", "g": 52, "n": 5, "fin": "", "pct": null}, "6": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 16", "g": 143, "n": 6, "fin": "", "pct": 4.0}, "7": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 37", "g": 143, "n": 3, "fin": "", "pct": null}, "8": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 57", "g": 99, "n": 7, "fin": "", "pct": null}, "9": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 43", "g": 83, "n": 7, "fin": "", "pct": null}, "10": {"c": "#6E7378", "cn": "TPU, šedá (Urban Grey)", "t": "1 h 49", "g": 26, "n": 1, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
   const COLOR = {bila:0xF2EFE6, modra:0x2A47A8, cerna:0x2A2A2A, sasi:0x8A9099, tpu:0x6E7378, elektro:0x3A4048};
-  const PLATE_COLOR = {"1": "1-bila", "2": "1-bila", "3": "1-bila", "4": "1-bila", "5": "1-bila", "6": "2-modra", "7": "2-modra", "8": "4-sasi", "9": "4-sasi", "10": "5-tpu"};   // {"1":"sasi","3":"bila",…} — odvozeno ze slicingu
+  const PLATE_COLOR = {"1": "1-bila", "2": "1-bila", "3": "1-bila", "4": "1-bila", "5": "1-bila", "6": "2-modra", "7": "2-modra", "8": "4-sasi", "9": "4-sasi", "10": "5-tpu"};
+  // díl → deska podle AKTUÁLNÍHO plánu; model-meta.json má desky z doby exportu
+  const PART_PLATE = {"head": 1, "head_bot_sheet": 2, "body_middle_bottom": 3, "body_middle_top": 4, "body_front": 4, "trunk_bottom": 4, "speaker_stand": 4, "foot_top": 5, "flash_light_module": 5, "foot_bottom_pla": 5, "flash_reflector_interface": 5, "speaker_interface": 5, "left_cache": 6, "left_antenna_holder": 6, "right_antenna_holder": 6, "bulb": 6, "battery_pack_lid": 6, "body_back": 6, "right_cache": 7, "trunk_top": 7, "foot_side": 7, "left_roll_to_pitch": 8, "right_roll_to_pitch": 8, "head_yaw_to_roll": 8, "head_roll_mount": 8, "head_pitch_to_yaw": 8, "right_eye": 8, "leg_spacer": 8, "left_eye": 9, "roll_motor_bottom": 9, "roll_motor_top": 9, "knee_to_ankle_left_sheet": 9, "knee_to_ankle_right_sheet": 9, "neck_left_sheet": 9, "neck_right_sheet": 9, "foot_bottom_tpu": 10};   // {"1":"sasi","3":"bila",…} — odvozeno ze slicingu
 
   // model se stahuje jednou, oba náhledy (malý v hlavičce i velký v záložce) ho sdílejí
   const dataP = window.THREE
@@ -240,7 +242,7 @@
           {color: 0x888888, metalness: 0.05, roughness: 0.55, side: THREE.DoubleSide}));
         mesh.applyMatrix4(new THREE.Matrix4().fromArray(p.m));
         mesh.applyMatrix4(new THREE.Matrix4().makeRotationX(-Math.PI / 2));   // MuJoCo Z-up → Y-up
-        mesh.userData = {name: p.name, plate: p.plate};
+        mesh.userData = {name: p.name, plate: (p.name in PART_PLATE ? PART_PLATE[p.name] : p.plate)};
         paint(mesh, S.finished);
         group.add(mesh);
       });
@@ -492,7 +494,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>7. 12. 2026 16:12</b></div>
+    <div class="stamp">aktualizováno<br><b>7. 12. 2026 16:13</b></div>
   </div>
 </header>
 

@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>window.__REV = "9. 12. 2026 05:39";window.__TOTALS = {"t": "37 h 26", "done": "10 h 53", "left": "26 h 33", "g": 1043, "g_done": 285, "pct": 27};</script>
+<script>window.__REV = "9. 12. 2026 21:10";window.__TOTALS = {"t": "37 h 26", "done": "10 h 53", "left": "26 h 33", "g": 1043, "g_done": 285, "pct": 27};</script>
 <title>Open Duck Mini — průběh tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -153,8 +153,8 @@
 <script src="three.min.js"></script>
 <script>
 (function () {
-  const PLATES = {"1": "waiting", "2": "waiting", "3": "waiting", "4": "waiting", "5": "waiting", "6": "done", "7": "done", "8": "waiting", "9": "waiting", "10": "waiting"};           // {"1":"waiting",...}
-  const PLATEINFO = {"1": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 54", "g": 172, "n": 1, "fin": "", "pct": null}, "2": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 20", "g": 54, "n": 1, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "2 h 26", "g": 83, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 29", "g": 188, "n": 5, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 51", "g": 52, "n": 5, "fin": "", "pct": null}, "6": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 16", "g": 143, "n": 6, "fin": "7. 12.", "pct": null}, "7": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 37", "g": 143, "n": 3, "fin": "9. 12.", "pct": null}, "8": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 57", "g": 99, "n": 7, "fin": "", "pct": null}, "9": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 43", "g": 83, "n": 7, "fin": "", "pct": null}, "10": {"c": "#6E7378", "cn": "TPU, šedá (Urban Grey)", "t": "1 h 49", "g": 26, "n": 1, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
+  const PLATES = {"1": "printing", "2": "waiting", "3": "waiting", "4": "waiting", "5": "waiting", "6": "done", "7": "done", "8": "waiting", "9": "waiting", "10": "waiting"};           // {"1":"waiting",...}
+  const PLATEINFO = {"1": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 54", "g": 172, "n": 1, "fin": "", "pct": 0.0}, "2": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 20", "g": 54, "n": 1, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "2 h 26", "g": 83, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 29", "g": 188, "n": 5, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 51", "g": 52, "n": 5, "fin": "", "pct": null}, "6": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 16", "g": 143, "n": 6, "fin": "7. 12.", "pct": null}, "7": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 37", "g": 143, "n": 3, "fin": "9. 12.", "pct": null}, "8": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 57", "g": 99, "n": 7, "fin": "", "pct": null}, "9": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 43", "g": 83, "n": 7, "fin": "", "pct": null}, "10": {"c": "#6E7378", "cn": "TPU, šedá (Urban Grey)", "t": "1 h 49", "g": 26, "n": 1, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
   const COLOR = {bila:0xF2EFE6, modra:0x2A47A8, cerna:0x2A2A2A, sasi:0x8A9099, tpu:0x6E7378, elektro:0x3A4048};
   const PLATE_COLOR = {"1": "1-bila", "2": "1-bila", "3": "1-bila", "4": "1-bila", "5": "1-bila", "6": "2-modra", "7": "2-modra", "8": "4-sasi", "9": "4-sasi", "10": "5-tpu"};
   // díl → deska podle AKTUÁLNÍHO plánu; model-meta.json má desky z doby exportu
@@ -500,7 +500,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>9. 12. 2026 05:39</b></div>
+    <div class="stamp">aktualizováno<br><b>9. 12. 2026 21:10</b></div>
   </div>
 </header>
 
@@ -519,19 +519,19 @@
 
 <div class="bar"><i style="width:27.4%"></i></div>
 <div class="barrow"><span>27 % hotovo &nbsp;·&nbsp; zbývá 26 h 33 min a 758 g filamentu</span>
-<span></span></div>
+<span>tiskne se deska 1 · 0 % · zbývá 0 h 16</span></div>
 
 <div class="grid">
-      <div class="card ">
+      <div class="card is-print">
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
-          <div class="num">deska 1<span class="badge" style="color:#7D8590">○ čeká</span></div>
+          <div class="num">deska 1<span class="badge" style="color:#E3B341">● tiskne se 0 %</span></div>
           <div class="name">hlava (kupole), největší díl</div>
           <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá (Prusa Pristine White)
             · 1 díl</div>
           <div class="figs"><b>5 h 54</b><span>172 g</span>
-            </div>
-          
+            <span class="rem">zbývá 0 h 16</span></div>
+          <div class="pbar"><i style="width:2%"></i></div>
         </div>
       </div>
       <div class="card ">
@@ -645,7 +645,7 @@
 </div>
 
 <footer>
-  <span>následuje deska 1 · hlava (kupole), největší díl — 5 h 54, 172 g</span>
+  <span>následuje deska 2 · spodní deska hlavy — 1 h 20, 54 g</span>
   <span class="legend">barvy: bílá = tělo a hlava · modrá = akcenty · šedá = pomocné díly · černá = oči · TPU = podrážky</span>
 </footer>
 </div>

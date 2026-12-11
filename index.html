@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script>window.__REV = "9. 12. 2026 21:10";window.__TOTALS = {"t": "37 h 26", "done": "10 h 53", "left": "26 h 33", "g": 1043, "g_done": 285, "pct": 27};</script>
+<script>window.__REV = "11. 12. 2026 07:31";window.__TOTALS = {"t": "39 h 01", "done": "10 h 53", "left": "28 h 08", "g": 1056, "g_done": 285, "pct": 27};</script>
 <title>Open Duck Mini — průběh tisku</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -23,7 +23,7 @@
   .stat b i{font-style:normal;color:#8B949E;font-size:19px;font-weight:500}
   .stat span{color:#8B949E;font-size:14px}
   .bar{height:14px;background:#1B1F27;border-radius:8px;overflow:hidden;margin-bottom:6px}
-  .bar i{display:block;height:100%;width:27.4%;background:linear-gradient(90deg,#2A47A8,#4C7DE0);border-radius:8px}
+  .bar i{display:block;height:100%;width:27.0%;background:linear-gradient(90deg,#2A47A8,#4C7DE0);border-radius:8px}
   .barrow{color:#8B949E;font-size:14px;margin-bottom:20px;display:flex;justify-content:space-between}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:14px}
   .card{display:flex;background:#171A21;border:1px solid #232832;border-radius:12px;overflow:hidden;min-height:104px}
@@ -153,12 +153,12 @@
 <script src="three.min.js"></script>
 <script>
 (function () {
-  const PLATES = {"1": "printing", "2": "waiting", "3": "waiting", "4": "waiting", "5": "waiting", "6": "done", "7": "done", "8": "waiting", "9": "waiting", "10": "waiting"};           // {"1":"waiting",...}
-  const PLATEINFO = {"1": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 54", "g": 172, "n": 1, "fin": "", "pct": 0.0}, "2": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 20", "g": 54, "n": 1, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "2 h 26", "g": 83, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 29", "g": 188, "n": 5, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 51", "g": 52, "n": 5, "fin": "", "pct": null}, "6": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 16", "g": 143, "n": 6, "fin": "7. 12.", "pct": null}, "7": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 37", "g": 143, "n": 3, "fin": "9. 12.", "pct": null}, "8": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 57", "g": 99, "n": 7, "fin": "", "pct": null}, "9": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "3 h 43", "g": 83, "n": 7, "fin": "", "pct": null}, "10": {"c": "#6E7378", "cn": "TPU, šedá (Urban Grey)", "t": "1 h 49", "g": 26, "n": 1, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
+  const PLATES = {"1": "waiting", "2": "waiting", "3": "waiting", "4": "waiting", "5": "waiting", "6": "done", "7": "done", "8": "printing", "9": "waiting", "10": "waiting"};           // {"1":"waiting",...}
+  const PLATEINFO = {"1": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 54", "g": 172, "n": 1, "fin": "", "pct": null}, "2": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 20", "g": 54, "n": 1, "fin": "", "pct": null}, "3": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "2 h 26", "g": 83, "n": 1, "fin": "", "pct": null}, "4": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "5 h 29", "g": 188, "n": 5, "fin": "", "pct": null}, "5": {"c": "#F2EFE6", "cn": "bílá (Prusa Pristine White)", "t": "1 h 51", "g": 52, "n": 5, "fin": "", "pct": null}, "6": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 16", "g": 143, "n": 6, "fin": "7. 12.", "pct": null}, "7": {"c": "#2A47A8", "cn": "modrá (Prusa Royal Blue)", "t": "5 h 37", "g": 143, "n": 3, "fin": "9. 12.", "pct": null}, "8": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "4 h 41", "g": 96, "n": 10, "fin": "", "pct": 0.0}, "9": {"c": "#8A9099", "cn": "šedá — pomocné díly", "t": "4 h 34", "g": 99, "n": 7, "fin": "", "pct": null}, "10": {"c": "#6E7378", "cn": "TPU, šedá (Urban Grey)", "t": "1 h 49", "g": 26, "n": 1, "fin": "", "pct": null}};     // {"6":{"c":"#F2EFE6","cn":"bílá…","t":"4:01","g":137,"n":2}}
   const COLOR = {bila:0xF2EFE6, modra:0x2A47A8, cerna:0x2A2A2A, sasi:0x8A9099, tpu:0x6E7378, elektro:0x3A4048};
   const PLATE_COLOR = {"1": "1-bila", "2": "1-bila", "3": "1-bila", "4": "1-bila", "5": "1-bila", "6": "2-modra", "7": "2-modra", "8": "4-sasi", "9": "4-sasi", "10": "5-tpu"};
   // díl → deska podle AKTUÁLNÍHO plánu; model-meta.json má desky z doby exportu
-  const PART_PLATE = {"head": 1, "head_bot_sheet": 2, "body_middle_bottom": 3, "body_middle_top": 4, "body_front": 4, "trunk_bottom": 4, "speaker_stand": 4, "foot_top": 5, "flash_light_module": 5, "foot_bottom_pla": 5, "flash_reflector_interface": 5, "speaker_interface": 5, "left_cache": 6, "left_antenna_holder": 6, "right_antenna_holder": 6, "bulb": 6, "battery_pack_lid": 6, "body_back": 6, "right_cache": 7, "trunk_top": 7, "foot_side": 7, "left_roll_to_pitch": 8, "right_roll_to_pitch": 8, "head_yaw_to_roll": 8, "head_roll_mount": 8, "head_pitch_to_yaw": 8, "right_eye": 8, "leg_spacer": 8, "left_eye": 9, "roll_motor_bottom": 9, "roll_motor_top": 9, "knee_to_ankle_left_sheet": 9, "knee_to_ankle_right_sheet": 9, "neck_left_sheet": 9, "neck_right_sheet": 9, "foot_bottom_tpu": 10};
+  const PART_PLATE = {"head": 1, "head_bot_sheet": 2, "body_middle_bottom": 3, "body_middle_top": 4, "body_front": 4, "trunk_bottom": 4, "speaker_stand": 4, "foot_top": 5, "flash_light_module": 5, "foot_bottom_pla": 5, "flash_reflector_interface": 5, "speaker_interface": 5, "left_cache": 6, "left_antenna_holder": 6, "right_antenna_holder": 6, "bulb": 6, "battery_pack_lid": 6, "body_back": 6, "right_cache": 7, "trunk_top": 7, "foot_side": 7, "knee_to_ankle_right_sheet": 9, "knee_to_ankle_left_sheet": 9, "roll_motor_top": 8, "head_pitch_to_yaw": 8, "left_eye": 8, "left_roll_to_pitch": 8, "leg_spacer": 9, "neck_left_sheet": 8, "neck_right_sheet": 8, "right_eye": 8, "roll_motor_bottom": 9, "head_roll_mount": 9, "head_yaw_to_roll": 9, "right_roll_to_pitch": 9, "foot_bottom_tpu": 10};
   // jména v MuJoCo modelu se od názvů STL někde liší
   const ALIAS = {
     left_knee_to_ankle_left_sheet: 'knee_to_ankle_left_sheet',
@@ -500,7 +500,7 @@
 })();
 </script>
 
-    <div class="stamp">aktualizováno<br><b>9. 12. 2026 21:10</b></div>
+    <div class="stamp">aktualizováno<br><b>11. 12. 2026 07:31</b></div>
   </div>
 </header>
 
@@ -513,25 +513,25 @@
 
 <div class="stats">
   <div class="stat"><b>2<i> / 10</i></b><span>hotových desek</span></div>
-  <div class="stat"><b>0,29<i> / 1,04 kg</i></b><span>spotřebovaný filament</span></div>
-  <div class="stat"><b>10 h 53<i> / 37 h 26 min</i></b><span>odtiskaný čas</span></div>
+  <div class="stat"><b>0,29<i> / 1,06 kg</i></b><span>spotřebovaný filament</span></div>
+  <div class="stat"><b>10 h 53<i> / 39 h 01 min</i></b><span>odtiskaný čas</span></div>
 </div>
 
-<div class="bar"><i style="width:27.4%"></i></div>
-<div class="barrow"><span>27 % hotovo &nbsp;·&nbsp; zbývá 26 h 33 min a 758 g filamentu</span>
-<span>tiskne se deska 1 · 0 % · zbývá 0 h 16</span></div>
+<div class="bar"><i style="width:27.0%"></i></div>
+<div class="barrow"><span>27 % hotovo &nbsp;·&nbsp; zbývá 28 h 08 min a 770 g filamentu</span>
+<span>tiskne se deska 8 · 0 % · zbývá 4 h 41</span></div>
 
 <div class="grid">
-      <div class="card is-print">
+      <div class="card ">
         <div class="strip" style="background:#F2EFE6"></div>
         <div class="body">
-          <div class="num">deska 1<span class="badge" style="color:#E3B341">● tiskne se 0 %</span></div>
+          <div class="num">deska 1<span class="badge" style="color:#7D8590">○ čeká</span></div>
           <div class="name">hlava (kupole), největší díl</div>
           <div class="meta"><span class="dot" style="background:#F2EFE6"></span>bílá (Prusa Pristine White)
             · 1 díl</div>
           <div class="figs"><b>5 h 54</b><span>172 g</span>
-            <span class="rem">zbývá 0 h 16</span></div>
-          <div class="pbar"><i style="width:2%"></i></div>
+            </div>
+          
         </div>
       </div>
       <div class="card ">
@@ -606,26 +606,26 @@
           
         </div>
       </div>
-      <div class="card ">
+      <div class="card is-print">
         <div class="strip" style="background:#8A9099"></div>
         <div class="body">
-          <div class="num">deska 8<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">držáky otáčení, držáky hlavy, rozpěrky nohou, pravé oko</div>
+          <div class="num">deska 8<span class="badge" style="color:#E3B341">● tiskne se 0 %</span></div>
+          <div class="name">šasi 1/2 — hlava (pitch/yaw), levá roll hřídel, obě oka, neck panely, roll_motor_top ×2, knee panely ×5, rozpěrka</div>
           <div class="meta"><span class="dot" style="background:#8A9099"></span>šedá — pomocné díly
-            · 10 dílů</div>
-          <div class="figs"><b>3 h 57</b><span>99 g</span>
-            </div>
-          
+            · 14 dílů</div>
+          <div class="figs"><b>4 h 41</b><span>96 g</span>
+            <span class="rem">zbývá 4 h 41</span></div>
+          <div class="pbar"><i style="width:2%"></i></div>
         </div>
       </div>
       <div class="card ">
         <div class="strip" style="background:#8A9099"></div>
         <div class="body">
           <div class="num">deska 9<span class="badge" style="color:#7D8590">○ čeká</span></div>
-          <div class="name">levé oko, držáky motorů, kolenní a krční panely</div>
+          <div class="name">šasi 2/2 — hlava (yaw/roll + mount), pravá roll hřídel, roll_motor_bottom ×2, knee panely ×3, rozpěrky ×3</div>
           <div class="meta"><span class="dot" style="background:#8A9099"></span>šedá — pomocné díly
-            · 15 dílů</div>
-          <div class="figs"><b>3 h 43</b><span>83 g</span>
+            · 11 dílů</div>
+          <div class="figs"><b>4 h 34</b><span>99 g</span>
             </div>
           
         </div>
@@ -645,7 +645,7 @@
 </div>
 
 <footer>
-  <span>následuje deska 2 · spodní deska hlavy — 1 h 20, 54 g</span>
+  <span>následuje deska 1 · hlava (kupole), největší díl — 5 h 54, 172 g</span>
   <span class="legend">barvy: bílá = tělo a hlava · modrá = akcenty · šedá = pomocné díly · černá = oči · TPU = podrážky</span>
 </footer>
 </div>
